@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Kholisatul Hikmah</title>
+
+<style>
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --ink: #17243b;
+  --muted: #68758a;
+  --accent: #142b4a;
+  --accent-soft: #dce6f2;
+  --line: #e4e8ef;
+}
+
+[data-theme="dark"] {
+  --bg: #101827;
+  --surface: #1d293b;
+  --ink: #f3f5fa;
+  --muted: #aab5c7;
+  --accent: #a9c5e5;
+  --accent-soft: #263f63;
+  --line: #354258;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  transition: .3s;
+}
+
+.wrap {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo span, h1 span { color: var(--accent); }
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.hero { padding: 85px 0; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 600px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.terminal {
+  background: #142b4a;
+  color: #dce8f5;
+  border-radius: 14px;
+  padding: 25px;
+  font-family: monospace;
+  box-shadow: 0 15px 35px #142b4a25;
+}
+
+.terminal .blue { color: #a9c5e5; }
+.terminal p { margin: 9px 0; }
+
+.block { padding: 65px 0; }
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.two { grid-template-columns: repeat(2, 1fr); }
+.three { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 23px;
+}
+
+.card h3 { margin-bottom: 10px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 10px 4px 0 0;
+}
+
+.skill { margin: 17px 0; }
+
+.skill-name {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.bar {
+  height: 8px;
+  background: var(--line);
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+.project-card {
+  overflow: hidden;
+}
+
+.project-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.timeline {
+  border-left: 2px solid var(--accent);
+  padding-left: 25px;
+}
+
+.timeline .card {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.timeline .card:before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 25px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.email {
+  color: var(--accent);
+  word-break: break-word;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media(max-width: 800px) {
+  .hero-grid, .two, .three {
+    grid-template-columns: 1fr;
+  }
+
+  nav { display: none; }
+  .hero { padding: 55px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">kh<span>.</span>portfolio</a>
+
+    <nav>
+      <a href="#about">Tentang</a>
+      <a href="#skills">Kemampuan</a>
+      <a href="#projects">Proyek</a>
+      <a href="#journey">Perjalanan</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+
+    <div class="controls">
+      <button onclick="language()">EN</button>
+      <button onclick="theme()">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+
+    <div>
+      <div class="eyebrow">HALO, SAYA</div>
+      <h1>Kholisatul <span>Hikmah.</span></h1>
+
+      <p class="lead">
+        Siswi kelas XII Teknik Komputer dan Jaringan yang memiliki
+        ketertarikan pada teknologi, komputer, dan jaringan.
+        Saya senang mempelajari hal baru serta mengembangkan
+        kemampuan melalui praktik.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#projects">Lihat Proyek</a>
+        <a class="btn" href="#contact">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <p><span class="blue">kholisatul@portfolio</span>:~$ whoami</p>
+      <p>Kholisatul Hikmah</p>
+      <p><span class="blue">kholisatul@portfolio</span>:~$ education</p>
+      <p>XII TKJ 3</p>
+      <p><span class="blue">kholisatul@portfolio</span>:~$ goal</p>
+      <p>Bekerja dan terus berkembang.</p>
+      <p><span class="blue">kholisatul@portfolio</span>:~$ _</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="block" id="about">
+<div class="wrap">
+
+  <h2>Tentang Saya</h2>
+  <p class="sub">Kenali saya lebih dekat.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h3>Profil</h3>
+      <p>
+        Saya adalah siswi SMK Negeri 2 Kudus jurusan Teknik Komputer dan Jaringan.
+        Saya memiliki semangat belajar, mampu bekerja sama, dan
+        tertarik untuk menambah pengalaman di bidang teknologi informasi.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Pendidikan</h3>
+      <p>SMK Negeri 2 Kudus – XII TKJ 3 (2024–2026)</p>
+
+      <p style="margin-top:12px">Materi produktif yang dipelajari:</p>
+      <p>• Sistem Pengamatan dan Teknologi Jaringan</p>
+      <p>• Internet of Things</p>
+      <p>• Administrasi Sistem Jaringan</p>
+      <p>• Instalasi dan Keamanan Jaringan</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section class="block" id="skills">
+<div class="wrap">
+
+  <h2>Kemampuan & Tools</h2>
+  <p class="sub">Kemampuan yang saya pelajari dan kembangkan.</p>
+
+  <div class="grid two">
+    <div class="card">
+
+      <div class="skill">
+        <div class="skill-name"><b>Microsoft Excel</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-name"><b>PC Assembly</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-name"><b>Cisco Packet Tracer</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="skill">
+        <div class="skill-name"><b>LAN Cable Crimping</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-name"><b>File Administration</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-name"><b>Teamwork & Communication</b><span>●●●○○</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="block" id="projects">
+<div class="wrap">
+
+  <h2>Proyek Unggulan</h2>
+  <p class="sub">
+    Beberapa kegiatan dan hasil praktik yang pernah saya kerjakan.
+  </p>
+
+  <div class="grid three">
+
+    <div class="card project-card">
+      <img src="https://uploads.onecompiler.io/45ax6qsq6/1796225987366/WhatsApp%20Image%202026-11-09%20at%2020.07.00.jpeg" alt="Aplikasi Kasir Excel">
+      <h3>Aplikasi Kasir Excel</h3>
+      <p>
+        Membuat aplikasi kasir sederhana menggunakan Microsoft Excel
+        untuk membantu pencatatan transaksi.
+      </p>
+      <span class="tag">Microsoft Excel</span>
+    </div>
+
+    <div class="card project-card">
+      <img src="https://uploads.onecompiler.io/45ax6qsq6/1796226023810/WhatsApp%20Image%202026-09-12%20at%2008.08.01.jpeg" alt="Perakitan PC">
+      <h3>Perakitan PC</h3>
+      <p>
+        Mempelajari komponen komputer serta melakukan praktik
+        perakitan perangkat PC.
+      </p>
+      <span class="tag">Hardware</span>
+    </div>
+
+    <div class="card project-card">
+      <img src="https://uploads.onecompiler.io/45ax6qsq6/1796226238832/WhatsApp%20Image%202026-12-02%20at%2022.43.32.jpeg" alt="Cisco Packet Tracer">
+      <h3>Cisco Packet Tracer</h3>
+      <p>
+        Mempelajari simulasi jaringan komputer menggunakan
+        Cisco Packet Tracer.
+      </p>
+      <span class="tag">Networking</span>
+    </div>
+
+    <div class="card project-card">
+      <img src="https://uploads.onecompiler.io/45ax6qsq6/1796225941609/2.jpeg" alt="Crimping Kabel LAN">
+      <h3>Crimping Kabel LAN</h3>
+      <p>
+        Melakukan praktik pemasangan konektor kabel LAN
+        menggunakan peralatan crimping.
+      </p>
+      <span class="tag">Network Cabling</span>
+    </div>
+
+    <div class="card project-card">
+      <img src="https://uploads.onecompiler.io/45ax6qsq6/1796226084836/WhatsApp%20Image%202026-12-02%20at%2022.40.36.jpeg" alt="Pengaturan BIOS">
+      <h3>Pengaturan BIOS</h3>
+      <p>
+        Mempelajari pengaturan BIOS dan mengenali konfigurasi
+        sistem komputer.
+      </p>
+      <span class="tag">BIOS</span>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="block" id="journey">
+<div class="wrap">
+
+  <h2>Perjalanan Saya</h2>
+  <p class="sub">Pendidikan dan pengalaman praktik kerja lapangan.</p>
+
+  <div class="timeline">
+
+    <div class="card">
+      <h3>Praktik Kerja Lapangan (PKL)</h3>
+      <p><b>11 Mei – 11 September 2026</b></p>
+      <p>
+        Melaksanakan kegiatan administrasi dan teknis, seperti
+        mengganti nama file, merapikan hasil scan, serta
+        mempelajari crimping kabel LAN.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Pendidikan SMK</h3>
+      <p><b>2024 – 2026</b></p>
+      <p>Teknik Komputer dan Jaringan – Kelas XII TKJ 3.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="block" id="contact">
+<div class="wrap">
+
+  <h2>Mari Terhubung</h2>
+  <p class="sub">Terima kasih sudah mengunjungi portofolio saya.</p>
+
+  <div class="card">
+    <h3>Email</h3>
+    <p class="email">kholisatulhikmah@gmail.com</p>
+
+    <p style="margin-top:12px">
+      Target karier: Bekerja dan mengembangkan kemampuan
+      di bidang teknologi informasi.
+    </p>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Kholisatul Hikmah · Digital Portfolio
+  </div>
+</footer>
+
+<script>
+let currentLang = "id";
+
+const originalHTML = new WeakMap();
+
+const translations = {
+  "nav a": [
+    "About",
+    "Skills",
+    "Projects",
+    "Journey",
+    "Contact"
+  ],
+
+  ".eyebrow": [
+    "HELLO, I'M"
+  ],
+
+  ".lead": [
+    "A Grade 12 Computer and Network Engineering student interested in technology, computers, and networking. I enjoy learning new things and developing my skills through practical experience."
+  ],
+
+  ".actions a": [
+    "View Projects",
+    "Contact Me"
+  ],
+
+  ".terminal p:nth-of-type(6)": [
+    "Work and keep growing."
+  ],
+
+  "#about h2": [
+    "About Me"
+  ],
+
+  "#about .sub": [
+    "Get to know me better."
+  ],
+
+  "#about .card h3": [
+    "Profile",
+    "Education"
+  ],
+
+  "#about .card p": [
+    "I am a vocational high school student majoring in Computer and Network Engineering. I am eager to learn, able to work in a team, and interested in gaining experience in information technology.",
+    "Vocational High School – Grade XII TKJ 3 (2024–2026)",
+    "Vocational subjects studied:",
+    "• Network Observation and Technology",
+    "• Internet of Things",
+    "• Network System Administration",
+    "• Network Installation and Security"
+  ],
+
+  "#skills h2": [
+    "Skills & Tools"
+  ],
+
+  "#skills .sub": [
+    "Skills I have learned and developed."
+  ],
+
+  "#projects h2": [
+    "Featured Projects"
+  ],
+
+  "#projects .sub": [
+    "Some activities and practical projects I have worked on."
+  ],
+
+  ".project-card h3": [
+    "Excel Cashier Application",
+    "PC Assembly",
+    "Cisco Packet Tracer",
+    "LAN Cable Crimping",
+    "BIOS Configuration"
+  ],
+
+  ".project-card p": [
+    "Created a simple cashier application using Microsoft Excel to help record transactions.",
+    "Learned about computer components and practiced assembling a PC.",
+    "Learned computer network simulation using Cisco Packet Tracer.",
+    "Practiced attaching LAN cable connectors using crimping tools.",
+    "Learned BIOS settings and computer system configuration."
+  ],
+
+  "#journey h2": [
+    "My Journey"
+  ],
+
+  "#journey .sub": [
+    "Education and internship experience."
+  ],
+
+  ".timeline .card h3": [
+    "Internship",
+    "Vocational Education"
+  ],
+
+  ".timeline .card p": [
+    "<b>May 11 – September 11, 2026</b>",
+    "Performed administrative and technical tasks, including renaming files, organizing scanned documents, and learning LAN cable crimping.",
+    "<b>2024 – 2026</b>",
+    "Computer and Network Engineering – Grade XII TKJ 3."
+  ],
+
+  "#contact h2": [
+    "Let's Connect"
+  ],
+
+  "#contact .sub": [
+    "Thank you for visiting my portfolio."
+  ],
+
+  "#contact .card h3": [
+    "Email"
+  ],
+
+  "#contact .card p:last-child": [
+    "Career goal: To work and develop my skills in information technology."
+  ],
+
+  "footer .wrap": [
+    "© 2026 Kholisatul Hikmah · Digital Portfolio"
+  ]
+};
+
+function language() {
+  const nextLang = currentLang === "id" ? "en" : "id";
+
+  for (const [selector, englishTexts] of Object.entries(translations)) {
+    const elements = document.querySelectorAll(selector);
+
+    elements.forEach((element, index) => {
+      if (!originalHTML.has(element)) {
+        originalHTML.set(element, element.innerHTML);
+      }
+
+      if (nextLang === "en") {
+        if (englishTexts[index] !== undefined) {
+          element.innerHTML = englishTexts[index];
+        }
+      } else {
+        element.innerHTML = originalHTML.get(element);
+      }
+    });
+  }
+
+  currentLang = nextLang;
+
+  const button = document.querySelector(
+    '.controls button[onclick="language()"]'
+  );
+
+  if (button) {
+    button.textContent = currentLang === "id" ? "EN" : "ID";
+  }
+
+  document.documentElement.lang = currentLang;
+}
+
+function theme() {
+  const dark =
+    document.documentElement.getAttribute("data-theme") === "dark";
+
+  document.documentElement.setAttribute(
+    "data-theme",
+    dark ? "light" : "dark"
+  );
+}
+</script>
+
+</body>
+</html>
